@@ -19,6 +19,9 @@ public/                      ← deployed as-is (firebase.json "public": "public
   scripts/audio-highlight.js ← sentence read-along highlighting (gm-cue spans)
   styles/genesis-melody*.css
   reader.html, jacob.html    ← separate older pages (Classroom-translation reader)
+  artwork.html               ← artwork credits page (in progress, see "Artwork page" below)
+  scripts/artwork_data.json  ← one entry per artwork; artwork.html renders from it via scripts/artwork.js
+  styles/artwork.css         ← artwork page styles (on top of genesis-melody.css)
 src/                         ← not deployed: sentence data + sync scripts
   TheGenesisMelody_sentences.json ← sentence list {id, start, end, text}; hub between text, audio and HTML
   TheGenesisMelody_words.json     ← Whisper word timestamps (regenerated from each new recording)
@@ -99,6 +102,32 @@ The PDF (39 pages, ~14,000 words) is much bigger than the site (~10,700 words). 
 - Extract with `pdfimages -png -f N -l N`, then re-encode for the web (WebP/JPEG, about 1200px, under 300 KB). Don't ship 7 MB PNGs.
 
 **Audio:** the narration is being re-recorded against the new text. All `gm-cue` timestamps and `GM_SECTIONS` will need to be regenerated from a fresh Whisper run.
+
+## Artwork page (`/artwork`, started Dec 2026)
+
+Goals: credit the creators of the artwork used in the article, send visitors to the BibleProject content each piece belongs to, and teach how to use BibleProject's imagekit URLs to request a size/format. The page uses the **real source URLs**, not the local copies in `public/images/`.
+
+**Data (`public/scripts/artwork_data.json`): complete, 16 of 16 sources confirmed (2026-12-16).**
+- Covered: 2 Spirit of God wallpapers, 5 Classroom course tiles, Noah to Abraham Module 4 art (ark), 10 Commandments guide illustration (golden tree), 5 video thumbnails (Priests of Eden, Chaos Dragon, Luke 19-23 crucifixion, Luke 1-2 birth of Jesus, The Wilderness), the BibleProject mission graphic (back cover of the printed 2024 Annual; it isn't online anymore, so there's no image URL), and the starry sky (© Harlan Scheffler 1979 lithograph, the only non-BibleProject piece; don't mention where the digital copy came from).
+- Diagrams and charts made for this guide are **deliberately left out**. They aren't artwork.
+- Fields: `id` (anchor, e.g. `/artwork#crucifixion`), `title`, `subtitle`, `served_image` (the local copy index.html uses), `section` (index.html heading id), `category`, `credit`, `imagekit_url` (base URL with no transform), `original_url`, `original_size`, `alt_text`, `bibleproject_page`, `description`, `media_label` (button text), `media_blurb`, `status`, `source_note`.
+- Imagekit facts: transforms work as a query string (`?tr=w-400,q-65`, add `f-webp` for WebP) or as a path segment (`/tr:w-400,q-65/`). Classroom art is on a different CloudFront host (`d3kfvpfexuy5fk.cloudfront.net`), and imagekit returns 404 for it, so those entries have `imagekit_url: null`. Video art comes in `_1.1.jpg` (square) and `_16.9.jpg` (wide) versions.
+- How the sources were found: the bibleproject.com sitemap (`/en/sitemap.xml`) was scraped for every imagekit image on video/guide/article pages, and each was matched to our copies by a small image fingerprint. Repeat this if new art is added.
+
+**Prototype page: built, waiting on the author's text.**
+- `artwork.html` + `scripts/artwork.js` + `styles/artwork.css`. It reuses the article's navbar, cream sidebar and drawer.
+- Sidebar: the same outline as the article (bold major sections). Sections without art are grayed out and don't link. Each section with art lists 48px thumbnails that jump to its items, with scrollspy.
+- Item: title / gray subtitle / (240px image | description + "go experience it" box with a green button + credit). On phones the image stacks above the text. Any text that starts with "TODO" shows as a dashed gold stub.
+
+**Next steps**
+1. **Author:** write `description` and `media_blurb` for every item (all except the foreword-tree description are TODO). Check the `subtitle` and `media_label` wording. Give the starry sky a real `title` if it has one ("Untitled night sky lithograph" is a placeholder).
+2. **Open design questions** (from the first review):
+   - Add an "Artwork" navbar link to index.html and reader.html too? (With 4 links the navbar wraps on phones.)
+   - Should the 7 banner images that sit just before a heading (e.g. `next_steps` before "Your Next Steps") be listed under the section they open, instead of the section above?
+   - Merge the 5 course tiles into one "Genesis Classroom series" item?
+   - Is 240px the right image width? Keep the cream cards or use plain dividers?
+3. **Later:** header text (how BibleProject shares its art, an imagekit how-to, maybe a live width/format URL demo for the imagekit items) and footer text.
+4. **Later:** make each image in index.html link to `/artwork#<id>`. The cleanest way is an `id`/`data-art-id` on each `<img>` that matches the JSON `id`.
 
 ## Repo size caution
 

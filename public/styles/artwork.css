@@ -1,0 +1,156 @@
+/* Artwork page (artwork.html). Builds on genesis-melody.css (navbar, sidebar, layout). */
+
+.gm-artwork {
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.gm-art-page-title {
+  font-size: 20pt;
+  font-weight: 400;
+  text-align: center;
+  margin: 10px 0 30px;
+}
+
+/* Section divider (matches the article's h2 look) */
+.gm-art-section {
+  font-size: 16pt;
+  font-weight: 400;
+  color: #000;
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e6dfd2;
+}
+.gm-art-section.major {
+  font-size: 20pt;
+}
+
+/* One artwork item: title / subtitle / (image | description) */
+.gm-art-item {
+  background: #fff9ef;
+  border: 1px solid #e6dfd2;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin: 0 0 20px;
+}
+.gm-art-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.3;
+}
+.gm-art-subtitle {
+  font-size: 0.95rem;
+  color: #777;
+  margin: 2px 0 14px;
+}
+.gm-art-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.gm-art-img {
+  flex: 0 0 240px;
+  width: 240px;
+}
+.gm-art-img img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.gm-art-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.gm-art-text p {
+  margin: 0 0 12px;
+}
+.gm-art-media {
+  border-left: 3px solid #657A55;
+  padding-left: 12px;
+}
+.gm-art-link {
+  display: inline-block;
+  background: #7a8c6e;
+  color: #fff !important;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.gm-art-link:hover {
+  background: #657A55;
+}
+.gm-art-credit {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 12px !important;
+}
+
+/* Placeholder text for things still to write (anything starting with "TODO") */
+.gm-art-stub {
+  color: #a08c5b;
+  font-style: italic;
+  border: 1px dashed #d8c89a;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+/* Brief highlight when you jump to an item */
+.gm-art-item:target {
+  animation: gm-art-flash 1.6s ease;
+}
+@keyframes gm-art-flash {
+  0%, 30% { box-shadow: 0 0 0 3px #657A55; }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}
+
+/* Sidebar: sections with no artwork are dimmed; thumbnails sit under their section */
+.gm-toc li.gm-no-art > a {
+  color: #aaa;
+}
+.gm-toc li.major.gm-no-art > a {
+  color: #999;
+}
+.gm-toc-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 20px 8px 23px;
+}
+.gm-toc-thumbs a {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0 !important;
+}
+.gm-toc-thumbs a:hover,
+.gm-toc-thumbs a.active {
+  border-color: #657A55;
+}
+.gm-toc-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Phones: stack the image above the description */
+@media (max-width: 600px) {
+  .gm-art-row {
+    flex-direction: column;
+  }
+  .gm-art-img {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 360px;
+  }
+}
