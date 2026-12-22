@@ -1,12 +1,13 @@
 {
   "_notes": {
-    "imagekit_url": "Base image URL with NO transform. The page adds sizes itself, e.g. imagekit_url + '?tr=w-400,q-65' (or ',f-webp'). Both the query form and the /tr:w-400,q-65/ path form work.",
+    "imagekit_url": "Base image URL with NO transform. Transforms go in the path right before the file name (.../spiritofgod/tr:w-400,q-70/spirit-of-god_wallpaper-1-ai0pjqs.jpg) or at the end as ?tr=w-400,q-70; both tested 2026-12-21. artwork.js uses the ?tr= form for its own thumbnails. This (or else original_url) is what the item's Open in New Tab button opens.",
     "original_url": "Full-size file when the image is not on imagekit (e.g. Classroom art lives on a different CloudFront host and imagekit returns 404 for it).",
     "id": "Anchor on artwork.html (artwork.html#foreword-tree). Clicking an image in index.html can link here.",
     "section": "Heading id in index.html where the image appears.",
     "status": "confirmed = source verified; todo = still need to find it on bibleproject.com.",
     "subtitle": "Gray line under the title: where the art comes from.",
-    "media_blurb": "Your words encouraging visitors to go experience the BibleProject content this art belongs to. media_label is the link text."
+    "nav_group": "Optional. Neighboring items with the same nav_group share one stacked thumbnail in the sidebar (the five Classroom courses). Each still has its own entry and anchor on the page.",
+    "description": "Your blurb about the art and the content it belongs to (one field; a blank line starts a new paragraph). The button under it uses media_label as its text and links to bibleproject_page. Inline [text](https://…) makes a link and *text* makes italics."
   },
   "images": [
     {
@@ -21,11 +22,10 @@
       "original_url": "https://d1bsmz3sdihplr.cloudfront.net/media/collections/spiritofgod/spirit-of-god_wallpaper-1-ai0pjqs.jpg",
       "original_size": "1920x1920",
       "alt_text": "Painted illustration of a tree in a grassy meadow at dusk, framed by darker trees",
-      "bibleproject_page": "https://bibleproject.com/collections/spirit-of-god/#bonus-material",
-      "description": "This image comes from the BibleProject Spirit of God collection. If you visit the collection page you can find it as a free wallpaper download. This is one of my favorite BibleProject images of all time.",
+      "bibleproject_page": "https://bibleproject.com/collections/spirit-of-god/",
+      "description": "This image comes from the BibleProject Spirit of God collection. If you visit the Spirit of God Collection page below you can find it as a free wallpaper download. This is one of my favorite BibleProject images of all time and it comes from one of the most significant BibleProject collections, understanding the Holy Spirit. Watch this content a few times.",
       "status": "confirmed",
-      "media_label": "Explore the collection",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Explore the collection"
     },
     {
       "id": "intro-cliff",
@@ -39,11 +39,10 @@
       "original_url": "https://d1bsmz3sdihplr.cloudfront.net/media/collections/spiritofgod/spirit-of-god_wallpaper-2-aeqgg2o.jpg",
       "original_size": "1920x1920",
       "alt_text": "Painted illustration of two people sitting together on a cliff edge at dusk, above a glowing blue underground world",
-      "bibleproject_page": "https://bibleproject.com/collections/spirit-of-god/#bonus-material",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "bibleproject_page": "https://bibleproject.com/videos/holy-spirit/",
+      "description": "This image also comes from the BibleProject Spirit of God collection as a free wallpaper. There is a cool concept here where we don't see much of what is around us. We see God's perspective of giving abundant life only in the reflection. The 2026 remake of the Spirit of God video is so fun to watch. The link below goes straight to the main video instead of to the Spirit of God collection.",
       "status": "confirmed",
-      "media_label": "Explore the collection",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the video"
     },
     {
       "id": "course-heaven-and-earth",
@@ -52,15 +51,15 @@
       "served_image": "images/image9.png",
       "section": "background",
       "category": "course-art",
+      "nav_group": "Genesis Classroom series",
       "credit": "BibleProject",
       "imagekit_url": null,
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/heaven-and-earth/class-heaven-and-earth-square.jpg",
       "alt_text": "Course art for the BibleProject Classroom course Heaven and Earth: a sun, moon and stars beside a green hill with a temple",
       "bibleproject_page": "https://bibleproject.com/classroom/heaven-and-earth",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "The core of this article comes from these five Genesis classes with Tim Mackie. This first class spends nearly 15 hours on one chapter of the Bible, Genesis 1. And somehow it's really engaging!",
       "status": "confirmed",
-      "media_label": "Take the class",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Take the class"
     },
     {
       "id": "course-adam-to-noah",
@@ -69,15 +68,15 @@
       "served_image": "images/image3.png",
       "section": "background",
       "category": "course-art",
+      "nav_group": "Genesis Classroom series",
       "credit": "BibleProject",
       "imagekit_url": null,
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/adam-to-noah/class-adam-to-noah-square.jpg",
       "alt_text": "Course art for the BibleProject Classroom course Adam to Noah",
       "bibleproject_page": "https://bibleproject.com/classroom/adam-to-noah",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "Study Genesis 2–5 with Tim. The Eden story is foundational to the whole Bible, so this class spends 14 hours on just four chapters. Strangely, there is even MORE to explore, but this class will get you started on the wisdom the author shares with us.",
       "status": "confirmed",
-      "media_label": "Take the class",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Take the class"
     },
     {
       "id": "course-noah-to-abraham",
@@ -86,15 +85,15 @@
       "served_image": "images/image12.png",
       "section": "background",
       "category": "course-art",
+      "nav_group": "Genesis Classroom series",
       "credit": "BibleProject",
       "imagekit_url": null,
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/noah-to-abraham/class-noah-to-abraham-square.jpg",
       "alt_text": "Course art for the BibleProject Classroom course Noah to Abraham",
       "bibleproject_page": "https://bibleproject.com/classroom/noah-to-abraham",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This class covers Genesis 6–11, the whole flood chiasm. It centers on Genesis 8:1, where the first collapse in the Bible (and the biggest) is mirrored on both sides: the entire world falls, then the entire cosmos is restored. This story matters deeply for you.",
       "status": "confirmed",
-      "media_label": "Take the class",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Take the class"
     },
     {
       "id": "course-abraham",
@@ -103,15 +102,15 @@
       "served_image": "images/image6.png",
       "section": "background",
       "category": "course-art",
+      "nav_group": "Genesis Classroom series",
       "credit": "BibleProject",
       "imagekit_url": null,
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/abraham/class-abraham-square.jpg",
       "alt_text": "Course art for the BibleProject Classroom course Abraham",
       "bibleproject_page": "https://bibleproject.com/classroom/abraham",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "Moving a bit faster now, this class covers Genesis 11:27–25:19, cycles 3 through 7 of the melody. The journey from Abram to Abraham is one of the most in-depth portraits in Genesis. Take this class to really see the significance of HOW it is told.",
       "status": "confirmed",
-      "media_label": "Take the class",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Take the class"
     },
     {
       "id": "course-jacob",
@@ -120,15 +119,15 @@
       "served_image": "images/image10.png",
       "section": "background",
       "category": "course-art",
+      "nav_group": "Genesis Classroom series",
       "credit": "BibleProject",
       "imagekit_url": null,
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/jacob/class-jacob-square.jpg",
       "alt_text": "Course art for the BibleProject Classroom course Jacob: figures climbing a stairway into golden clouds while a man sleeps on the rocks below",
       "bibleproject_page": "https://bibleproject.com/classroom/jacob",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This article focuses on Genesis 1–23, but for context I included one more class. The Jacob class covers Genesis 25:19–37:1 and often looks back on the chapters before it. I could have added the Joseph class too, but one extra felt like enough. Both have plenty to teach.",
       "status": "confirmed",
-      "media_label": "Take the class",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Take the class"
     },
     {
       "id": "why-study-golden-tree",
@@ -140,13 +139,12 @@
       "credit": "BibleProject",
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/10commandments/Guide/10C%20Guide%201.png",
       "alt_text": "Illustrated golden trees with fruit beside a winding path, swirled with orange and teal color",
-      "bibleproject_page": "https://bibleproject.com/guides/the-10-commandments/#what-are-the-commands-of-god-for",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "bibleproject_page": "https://bibleproject.com/videos/10-commandments-full-collection/",
+      "description": "This image is from the BibleProject [10 Commandments *Guide*](https://bibleproject.com/guides/the-10-commandments/#what-are-the-commands-of-god-for), which is just amazing. There is also a [10 Commandments *Collection*](https://bibleproject.com/collections/10-commandments/) that is organized even better. This time the videos come straight from the podcast audio, my favorite style. You can watch them one at a time, or all together as a one-hour movie using the link below.",
       "status": "confirmed",
       "original_url": "https://d1bsmz3sdihplr.cloudfront.net/media/10commandments/Guide/10C%20Guide%201.png",
       "original_size": "2111x1187",
-      "media_label": "Read the guide",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the Anthology Video"
     },
     {
       "id": "structure-ark",
@@ -159,18 +157,17 @@
       "imagekit_url": null,
       "alt_text": "Painted illustration of a small golden ark adrift among dark magenta waves",
       "bibleproject_page": "https://bibleproject.com/classroom/noah-to-abraham/modules/4",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "The Noah to Abraham class has six modules, and each one gets its own image. Module 4, sessions 15–19, is the core of the class. Watch the whole class, but expect to enjoy Module 4 the most.",
       "status": "confirmed",
       "original_url": "https://d3kfvpfexuy5fk.cloudfront.net/_static/assets/artwork/noah-to-abraham/module-the-flood-square.jpg",
       "original_size": "1200x1200",
       "bibleproject_course": "https://bibleproject.com/classroom/noah-to-abraham/",
-      "media_label": "Take the module",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Jump to this module"
     },
     {
       "id": "eve-garden",
       "title": "Royal Priests of Eden (Video)",
-      "subtitle": "BibleProject video · Royal Priest series",
+      "subtitle": "BibleProject video · Royal Priesthood series",
       "served_image": "images/eve-garden.webp",
       "section": "genesis-1-7-pattern-breakers",
       "category": "video-art",
@@ -178,11 +175,10 @@
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/video-images/royal-priesthood/royal-priests-of-eden/royal-priests-of-eden_1.1.jpg",
       "alt_text": "Illustration of Adam and Eve in a lush garden, Eve holding a bowl of fruit",
       "bibleproject_page": "https://bibleproject.com/videos/priests-of-eden/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This image is from the first video in the [Royal Priesthood video collection](https://bibleproject.com/videos/collections/the-royal-priest/). God's plan was for humanity to serve as royal priests over creation, and this video opens the theme.",
       "status": "confirmed",
       "original_size": "1920x1920",
-      "media_label": "Watch the video",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the video"
     },
     {
       "id": "doorway-light",
@@ -195,11 +191,10 @@
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/video-images/theme-videos/chaos-dragon/chaos-dragon_1.1.jpg",
       "alt_text": "Painted illustration of a lone figure standing before a bright, glowing doorway, a knife lying on the ground nearby",
       "bibleproject_page": "https://bibleproject.com/videos/chaos-dragon/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This is the main video from the [Dragons in the Bible](https://bibleproject.com/guides/dragons-in-the-bible/) guide. In the Bible, dragons are living beings that represent chaos. Just as a flood represents de-creation, the dragon is the chaos flood in living form. Watch the video to start seeing this theme.",
       "status": "confirmed",
       "original_size": "1920x1920",
-      "media_label": "Watch the video",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the video"
     },
     {
       "id": "crucifixion",
@@ -211,12 +206,11 @@
       "credit": "BibleProject",
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/video-images/luke-acts/the-crucifixion-of-jesus/crucifixion-of-jesus_16.9.jpg",
       "alt_text": "Painted illustration of the crucifixion: three crosses against a glowing orange sky, with a crowd in silhouette below",
-      "bibleproject_page": "https://bibleproject.com/videos/gospel-luke-4/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "bibleproject_page": "https://bibleproject.com/videos/collections/luke-acts/",
+      "description": "This image is from the fourth video in the [Luke-Acts video collection](https://bibleproject.com/videos/collections/luke-acts/). Tim and Jon set out to make a short series on the Gospel of Luke. In the end, it grew into a nine-part series covering all of Luke and Acts. It's a must-watch.",
       "status": "confirmed",
       "original_size": "1920x1080",
-      "media_label": "Watch the video",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the Luke-Acts series"
     },
     {
       "id": "nativity",
@@ -228,12 +222,11 @@
       "credit": "BibleProject",
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/pages/20241218/birth-of-jesus_16.9.jpg",
       "alt_text": "Painted illustration of the nativity: the infant Jesus in a manger, with figures kneeling and watching over him",
-      "bibleproject_page": "https://bibleproject.com/videos/gospel-luke-1/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "bibleproject_page": "https://bibleproject.com/videos/collections/luke-acts/",
+      "description": "Like the image above, this one comes from the Luke-Acts video collection. The link below goes to the videos, but there is also a [Luke-Acts podcast series](https://bibleproject.com/podcasts/series/luke-acts-series/).",
       "status": "confirmed",
       "original_size": "1920x1080",
-      "media_label": "Watch the video",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the Luke-Acts series"
     },
     {
       "id": "bibleproject-mission",
@@ -246,12 +239,11 @@
       "imagekit_url": null,
       "alt_text": "BibleProject mission statement: We help people experience the Bible as a unified story that leads to Jesus so that his followers can be united and contribute to shalom in the world.",
       "bibleproject_page": "https://bibleproject.com/annual/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This image shows BibleProject's complete mission statement. Their [About page](https://bibleproject.com/about/) shows most of it. The image comes from the back cover of the 2024 BibleProject Annual. “Annual” is BibleProject's name for its yearly summary booklet. It is available as a PDF, and a printed copy is mailed to patrons each year. The latest annual is always easy to find (use the link below), but since 2024 is no longer the latest, this image is harder to find.",
       "status": "confirmed",
       "original_url": null,
       "source_note": "Back cover of the printed 2024 BibleProject Annual, \"A Year on the Hillside\" (Sermon on the Mount artwork). The 2024 edition is no longer online; the annual page now shows the latest edition.",
-      "media_label": "See the latest annual",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "See the latest annual"
     },
     {
       "id": "next-steps",
@@ -264,11 +256,10 @@
       "imagekit_url": "https://ik.imagekit.io/bpweb1/web/media/The%20Wilderness/wilderness_1.1.jpg",
       "alt_text": "Painted illustration of a line of travelers following a leader with a staff across a sunlit desert, their reflections in water",
       "bibleproject_page": "https://bibleproject.com/videos/the-wilderness/",
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "This image represents Israel's 40 years of wandering in the wilderness, which included Mount Sinai. If you [search BibleProject for “wilderness”](https://bibleproject.com/search/?q=wilderness), you will see this theme has many resources. Usually you should start with the [collection](https://bibleproject.com/collections/wilderness/), the [guide](https://bibleproject.com/guides/the-wilderness/), or the [main theme video](https://bibleproject.com/videos/the-wilderness/). The link below goes to that video, where you can learn how the theme of the wilderness runs throughout the Bible.",
       "status": "confirmed",
       "original_size": "1920x1920",
-      "media_label": "Watch the video",
-      "media_blurb": "TODO: a few words encouraging visitors to go experience this content."
+      "media_label": "Watch the video"
     },
     {
       "id": "starry-sky",
@@ -282,13 +273,12 @@
       "original_url": null,
       "alt_text": "Painted night sky full of stars, with a small moon over a cloud of starlight",
       "bibleproject_page": null,
-      "description": "TODO: why this artwork matters to you / to this guide.",
+      "description": "(Written in artwork.html: <template id=\"gm-art-custom-starry-sky\">. This entry only sets its place on the page and its sidebar thumbnail.)",
       "status": "confirmed",
       "artist": "Harlan Scheffler",
       "year": 1979,
       "source_note": "Not BibleProject. A lithograph by Harlan Scheffler (1979); a print hangs in the author's office.",
-      "media_label": null,
-      "media_blurb": null
+      "media_label": null
     }
   ]
 }

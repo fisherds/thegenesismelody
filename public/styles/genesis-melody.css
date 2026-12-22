@@ -275,7 +275,8 @@ main.gm-reading-active .gm-reading * {
 }
 
 /* Breathing room above and below images in the article body (not table cells) */
-.gdoc-content > p:has(> img) {
+.gdoc-content > p:has(> img),
+.gdoc-content > p:has(> .gm-art) {
   margin-top: 16px;
   margin-bottom: 16px;
 }
@@ -283,8 +284,42 @@ main.gm-reading-active .gm-reading * {
 /* Breathing room between an image and the section heading right after it */
 .gdoc-content p:has(> img) + h1,
 .gdoc-content p:has(> img) + h2,
-.gdoc-content p:has(> img) + h3 {
+.gdoc-content p:has(> img) + h3,
+.gdoc-content p:has(> .gm-art) + h1,
+.gdoc-content p:has(> .gm-art) + h2,
+.gdoc-content p:has(> .gm-art) + h3 {
   margin-top: 32px;
+}
+
+/* Artwork credit links: each painting links to its entry on /artwork, with a
+   small circled "i" just below its lower right corner */
+.gm-art {
+  display: inline-flex;
+  flex-direction: column;
+  max-width: 100%;
+  vertical-align: top;
+}
+.gm-art-img {
+  display: block;
+  max-width: 100%;
+  line-height: 0;
+}
+.gm-art-img:hover img,
+.gm-art-img:focus-visible img {
+  opacity: 0.9;
+}
+.gm-art-info {
+  align-self: flex-end;
+  display: block;
+  margin-top: 3px;
+  line-height: 0;
+  color: #9aa38f;
+  border-radius: 50%;
+  transition: color 0.15s;
+}
+.gm-art-info:hover,
+.gm-art-info:focus-visible {
+  color: #657A55;
 }
 
 /* Scripture cards — wrapping div injected by JS */
@@ -537,6 +572,7 @@ main.gm-reading-active .gm-reading * {
     width: 100%;
     table-layout: fixed;
   }
+  .gm-course-tiles .gm-art,
   .gm-course-tiles span:has(> img),
   .gm-course-tiles img {
     width: 100% !important;
@@ -546,4 +582,26 @@ main.gm-reading-active .gm-reading * {
 /* Dark red quoted words of Jesus from the Google Doc (#990000), e.g. Luke 24:44-47 */
 .gm-dark-red {
   color: #990000;
+}
+
+/* "Artwork Information" link at the very end of the article */
+.gdoc-content .gm-art-page-link {
+  margin: 28px 0 8px;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 300;
+  font-style: italic;
+}
+/* Bibliography and Artwork Information at the bottom of the sidebar, set apart like footnotes */
+.gm-toc li.gm-toc-foot {
+  margin-top: 22px;
+}
+.gm-toc li.gm-toc-foot + li.gm-toc-foot {
+  margin-top: 0;
+}
+.gm-toc li.gm-toc-foot > a {
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 300;
+  font-style: italic;
 }

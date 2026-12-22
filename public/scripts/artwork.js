@@ -15,28 +15,55 @@
     return item.original_url || item.served_image;
   }
 
-  function textBlock(text, cls) {
-    if (isStub(text)) return '<p class="gm-art-stub ' + (cls || '') + '">' + esc(text || 'TODO') + '</p>';
-    return '<p class="' + (cls || '') + '">' + esc(text) + '</p>';
+  // The blurb: one field, a blank line starts a new paragraph. "TODO…" shows as a gold stub.
+  function blurb(text) {
+    if (isStub(text)) return '<p class="gm-art-stub">' + esc(text || 'TODO') + '</p>';
+    return String(text).split(/\n\s*\n/).map(t => '<p>' + inline(t.trim()) + '</p>').join('');
+  }
+
+  // Tiny markdown for blurbs: [text](https://…) becomes a link (new tab), *text* becomes italic.
+  function inline(t) {
+    return esc(t)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+  }
+
+  // What Open in New Tab opens: imagekit when we have it (it can be resized), else the original file.
+  function sourceUrl(item) {
+    return item.imagekit_url || item.original_url || null;
+  }
+
+  // Small tag before Open in New Tab: does the how-to at the bottom of the page work on this URL?
+  function sizeTag(item) {
+    if (item.imagekit_url) {
+      return '<a class="gm-art-tag" href="#image-urls" title="This URL can be resized: see Using BibleProject Image URLs below">ImageKit: resizable</a>';
+    }
+    return '<span class="gm-art-tag" title="Always the full file: this server can\u2019t resize it">Full size only</span>';
   }
 
   function renderItem(item) {
+    // A one-off item written straight in artwork.html: <template id="gm-art-custom-ID">.
+    // The JSON entry still gives it its place on the page and its sidebar thumbnail.
+    const custom = document.getElementById('gm-art-custom-' + item.id);
+    if (custom) {
+      return '<article class="gm-art-item gm-art-custom" id="' + esc(item.id) + '">' + custom.innerHTML + '</article>';
+    }
     const link = item.bibleproject_page;
     const img = '<img src="' + esc(imgUrl(item, 480)) + '" alt="' + esc(item.alt_text) + '" loading="lazy">';
-    let media = '';
-    if (item.media_blurb !== null && item.media_blurb !== undefined) {
-      media = '<div class="gm-art-media">' + textBlock(item.media_blurb) +
-        (link ? '<p><a class="gm-art-link" href="' + esc(link) + '" target="_blank" rel="noopener">' +
-          esc(item.media_label || 'Visit BibleProject') + ' →</a></p>' : '') + '</div>';
-    }
+    const button = link ? '<p><a class="gm-art-link" href="' + esc(link) + '" target="_blank" rel="noopener">' +
+      esc(item.media_label || 'Visit BibleProject') + ' →</a></p>' : '';
+    const url = sourceUrl(item);
     return '<article class="gm-art-item" id="' + esc(item.id) + '">' +
       '<h3 class="gm-art-title">' + esc(item.title) + '</h3>' +
       '<p class="gm-art-subtitle">' + esc(item.subtitle || '') + '</p>' +
       '<div class="gm-art-row">' +
         '<div class="gm-art-img">' + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + img + '</a>' : img) + '</div>' +
-        '<div class="gm-art-text">' + textBlock(item.description) + media +
-          '<p class="gm-art-credit">Credit: ' + esc(item.credit) + '</p>' +
-        '</div>' +
+        '<div class="gm-art-text">' + blurb(item.description) + button + '</div>' +
+      '</div>' +
+      '<div class="gm-art-foot">' +
+        '<span class="gm-art-credit">Credit: ' + esc(item.credit) + '</span>' +
+        (url ? '<span class="gm-art-foot-right">' + sizeTag(item) +
+          '<a class="gm-ik-open" href="' + esc(url) + '" target="_blank" rel="noopener">Open in New Tab</a></span>' : '') +
       '</div>' +
     '</article>';
   }
@@ -47,26 +74,53 @@
       const bySection = {};
       data.images.forEach(i => (bySection[i.section] = bySection[i.section] || []).push(i));
 
-      let html = '';
+      // The sidebar shows only the major sections; each one collects the thumbnails of
+      // its whole group (itself plus the subsections under it). The page keeps the
+      // subsection headings, so each piece still shows where it appears in the article.
+      const groups = [];
       tocItems.forEach(li => {
-        const id = li.dataset.section;
-        const items = bySection[id];
-        const a = li.querySelector('a');
-        if (!items) {
-          // No artwork in this section: keep the outline, but dim it and don't link anywhere.
-          li.classList.add('gm-no-art');
-          a.removeAttribute('href');
+        if (li.classList.contains('major') || !groups.length) groups.push({ major: li, sections: [] });
+        groups[groups.length - 1].sections.push(li);
+      });
+
+      let html = '';
+      groups.forEach(({ major, sections }) => {
+        const majorLink = major.querySelector('a');
+        const groupItems = sections.flatMap(li => bySection[li.dataset.section] || []);
+        if (!groupItems.length) {
+          // No artwork in this whole group: keep the outline, but dim it and don't link anywhere.
+          major.classList.add('gm-no-art');
+          majorLink.removeAttribute('href');
           return;
         }
-        const tag = li.classList.contains('major') ? 'h1' : 'h2';
-        html += '<' + tag + ' class="gm-art-section' + (tag === 'h1' ? ' major' : '') + '" id="' + id + '">' + esc(a.textContent) + '</' + tag + '>';
-        html += items.map(renderItem).join('');
+        html += '<h1 class="gm-art-section major" id="' + esc(major.dataset.section) + '">' + esc(majorLink.textContent) + '</h1>';
+        sections.forEach(li => {
+          const items = bySection[li.dataset.section];
+          if (!items) return;
+          if (li !== major) {
+            html += '<h2 class="gm-art-section" id="' + esc(li.dataset.section) + '">' + esc(li.querySelector('a').textContent) + '</h2>';
+          }
+          html += items.map(renderItem).join('');
+        });
 
         const thumbs = document.createElement('div');
         thumbs.className = 'gm-toc-thumbs';
-        thumbs.innerHTML = items.map(i =>
-          '<a href="#' + esc(i.id) + '" title="' + esc(i.title) + '"><img src="' + esc(imgUrl(i, 96)) + '" alt="" loading="lazy"></a>').join('');
-        li.appendChild(thumbs);
+        // Neighboring items with the same nav_group share one stacked thumbnail
+        const stacks = [];
+        groupItems.forEach(i => {
+          const last = stacks[stacks.length - 1];
+          if (i.nav_group && last && last[0].nav_group === i.nav_group) last.push(i);
+          else stacks.push([i]);
+        });
+        thumbs.innerHTML = stacks.map(g => {
+          const imgs = g.map(i => '<img src="' + esc(imgUrl(i, 96)) + '" alt="" loading="lazy">').join('');
+          if (g.length === 1) {
+            return '<a href="#' + esc(g[0].id) + '" title="' + esc(g[0].title) + '">' + imgs + '</a>';
+          }
+          return '<a class="gm-toc-stack" href="#' + esc(g[0].id) + '" data-ids="' + esc(g.map(i => i.id).join(' ')) +
+            '" title="' + esc(g[0].nav_group + ' (' + g.length + ')') + '">' + imgs + '</a>';
+        }).join('');
+        major.appendChild(thumbs);
       });
       list.innerHTML = html;
 
@@ -85,7 +139,10 @@
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        thumbLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        thumbLinks.forEach(a => {
+          const ids = a.dataset.ids ? a.dataset.ids.split(' ') : [a.getAttribute('href').slice(1)];
+          a.classList.toggle('active', ids.includes(e.target.id));
+        });
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     document.querySelectorAll('.gm-art-item').forEach(el => obs.observe(el));

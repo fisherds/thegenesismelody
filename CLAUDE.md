@@ -19,7 +19,7 @@ public/                      ← deployed as-is (firebase.json "public": "public
   scripts/audio-highlight.js ← sentence read-along highlighting (gm-cue spans)
   styles/genesis-melody*.css
   reader.html, jacob.html    ← separate older pages (Classroom-translation reader)
-  artwork.html               ← artwork credits page (in progress, see "Artwork page" below)
+  artwork.html               ← artwork credits page (see "Artwork page" below)
   scripts/artwork_data.json  ← one entry per artwork; artwork.html renders from it via scripts/artwork.js
   styles/artwork.css         ← artwork page styles (on top of genesis-melody.css)
 src/                         ← not deployed: sentence data + sync scripts
@@ -110,24 +110,26 @@ Goals: credit the creators of the artwork used in the article, send visitors to 
 **Data (`public/scripts/artwork_data.json`): complete, 16 of 16 sources confirmed (2026-12-16).**
 - Covered: 2 Spirit of God wallpapers, 5 Classroom course tiles, Noah to Abraham Module 4 art (ark), 10 Commandments guide illustration (golden tree), 5 video thumbnails (Priests of Eden, Chaos Dragon, Luke 19-23 crucifixion, Luke 1-2 birth of Jesus, The Wilderness), the BibleProject mission graphic (back cover of the printed 2024 Annual; it isn't online anymore, so there's no image URL), and the starry sky (© Harlan Scheffler 1979 lithograph, the only non-BibleProject piece; don't mention where the digital copy came from).
 - Diagrams and charts made for this guide are **deliberately left out**. They aren't artwork.
-- Fields: `id` (anchor, e.g. `/artwork#crucifixion`), `title`, `subtitle`, `served_image` (the local copy index.html uses), `section` (index.html heading id), `category`, `credit`, `imagekit_url` (base URL with no transform), `original_url`, `original_size`, `alt_text`, `bibleproject_page`, `description`, `media_label` (button text), `media_blurb`, `status`, `source_note`.
-- Imagekit facts: transforms work as a query string (`?tr=w-400,q-65`, add `f-webp` for WebP) or as a path segment (`/tr:w-400,q-65/`). Classroom art is on a different CloudFront host (`d3kfvpfexuy5fk.cloudfront.net`), and imagekit returns 404 for it, so those entries have `imagekit_url: null`. Video art comes in `_1.1.jpg` (square) and `_16.9.jpg` (wide) versions.
+- Fields: `id` (anchor, e.g. `/artwork#crucifixion`), `title`, `subtitle`, `served_image` (the local copy index.html uses), `section` (index.html heading id), `category`, `credit`, `imagekit_url` (base URL with no transform), `original_url`, `original_size`, `alt_text`, `bibleproject_page`, `description` (the one blurb; a blank line starts a new paragraph), `media_label` (button text), `nav_group` (optional, shared sidebar thumbnail), `status`, `source_note`.
+- Imagekit facts: transforms work as a query string (`?tr=w-400,q-65`, add `f-webp` for WebP) or as a path segment (`/tr:w-400,q-65/`). Classroom art is on a different CloudFront host (`d3kfvpfexuy5fk.cloudfront.net`), and imagekit returns 404 for it, so those entries have `imagekit_url: null`. Video art comes in `_1.1.jpg` (square) and `_16.9.jpg` (wide) versions. Even with no options ImageKit re-compresses (the wallpaper comes back as a 207 KB WebP); `tr:orig-true` returns the untouched upload (2.07 MB JPEG), and `?ik-attachment=true` (query only, combines with `tr:`) adds `Content-Disposition: attachment`; both tested 2026-12-22. BibleProject Open Access (open.bibleproject.com, blocks scripts) offers every video as MP4s, WAV audio, a PDF transcript and thumbnails; the intro shows a screenshot of it (`images/bibleproject-open-access-downloads.webp`).
 - How the sources were found: the bibleproject.com sitemap (`/en/sitemap.xml`) was scraped for every imagekit image on video/guide/article pages, and each was matched to our copies by a small image fingerprint. Repeat this if new art is added.
 
-**Prototype page: built, waiting on the author's text.**
+**Page: done and shipped (2026-12-22).** All 16 blurbs are written in the author's voice.
 - `artwork.html` + `scripts/artwork.js` + `styles/artwork.css`. It reuses the article's navbar, cream sidebar and drawer.
-- Sidebar: the same outline as the article (bold major sections). Sections without art are grayed out and don't link. Each section with art lists 48px thumbnails that jump to its items, with scrollspy.
-- Item: title / gray subtitle / (240px image | description + "go experience it" box with a green button + credit). On phones the image stacks above the text. Any text that starts with "TODO" shows as a dashed gold stub.
+- **Intro** (`<section class="gm-art-intro">`): free thanks to supporters + give link; two Q&A bullets (use with credit, yes; edit and claim it's BibleProject's, "don't be silly"); "Nearly all the art…" + open.bibleproject.com; a screenshot of its download menu (`images/bibleproject-open-access-downloads.webp`, title column joined to the menu, linked to the site, no caption); then the link to the how-to and "A HUGE thanks…". Keep credit wording light, said once here.
+- **Sidebar:** only the 5 major sections (decided 2026-12-21). Each lists 48px thumbnails for all the art in its group, with scrollspy. The 5 course tiles share one fanned stack (`nav_group`) but stay 5 entries on the page. The subsection `<li>`s stay in artwork.html, hidden by CSS, because artwork.js reads their names for the h2 headings.
+- **Item:** title / gray subtitle / (240px image | blurb + green button to `bibleproject_page` with `media_label`). The image links to the same place as the button. Footer: credit left; right side a gray tag + Open in New Tab (opens `imagekit_url`, else `original_url`; nothing when neither exists). The tag is "ImageKit: resizable" (links to `#image-urls`) or "Full size only" (Classroom host), chosen by artwork.js from the data. The author prefers Open in New Tab to Copy URL, and raw URLs are deliberately not shown on items. On phones the image stacks above the text. Text starting with "TODO" shows as a dashed gold stub.
+- **Blurbs** (`description`) support `[text](https://…)` links (new tab) and `*italics*`; a blank line starts a paragraph.
+- **Starry sky is a one-off** (decided 2026-12-21): written straight in artwork.html as `<template id="gm-art-custom-starry-sky">`: the lithograph, the author's story (his father Ralph shared a hospital room with Harlan in the '80s and received Christ there), then `images/starry-sky-signed.webp` (a strip of the author's own framed print showing the hand inscription "For my <u>friend</u> Ralph"), then the closing line. artwork.js uses any `#gm-art-custom-<id>` template in place of the normal item; the JSON entry still sets its place and sidebar thumbnail. The title "Untitled night sky lithograph" is the best known; the author may learn the real one (update the `<h3>` and the JSON `title`).
+- **How-to** (`<section class="gm-ik" id="image-urls">`, bottom of the page): ImageKit options with live rows (thumbnail | URL + note | button) on the Spirit of God wallpaper 1 URL: size (w, h, w+h, ar), quality (3 zoomed figures + a q-5 row), format f, focus fo, `orig-true`, `?ik-attachment=true` (a Download row), mix and match (`tr:w-800,q-70,f-jpg`), and a docs link. It teaches the path form (`tr:` right before the file name) and mentions `?tr=` once. "Good to know" says Classroom art is on a server that can't resize (the host name was removed on purpose).
+- **index.html links to it:** each of the 16 artwork images links to `/artwork#<id>`, both the image and a small circled-"i" icon under its lower right corner (`<span class="gm-art"><a class="gm-art-img" …>…img…</a><a class="gm-art-info" …><svg/></a></span>`). Diagrams/charts aren't wrapped; wrap new art the same way. There is also an "Artwork Information" footnote link right-aligned after the Bibliography, and at the bottom of the sidebar (`li.gm-toc-foot`, small thin italics, right-aligned, after a gap); the sidebar's Bibliography uses the same footnote style.
 
-**Next steps**
-1. **Author:** write `description` and `media_blurb` for every item (all except the foreword-tree description are TODO). Check the `subtitle` and `media_label` wording. Give the starry sky a real `title` if it has one ("Untitled night sky lithograph" is a placeholder).
-2. **Open design questions** (from the first review):
-   - Add an "Artwork" navbar link to index.html and reader.html too? (With 4 links the navbar wraps on phones.)
-   - Should the 7 banner images that sit just before a heading (e.g. `next_steps` before "Your Next Steps") be listed under the section they open, instead of the section above?
-   - Merge the 5 course tiles into one "Genesis Classroom series" item?
-   - Is 240px the right image width? Keep the cream cards or use plain dividers?
-3. **Later:** header text (how BibleProject shares its art, an imagekit how-to, maybe a live width/format URL demo for the imagekit items) and footer text.
-4. **Later:** make each image in index.html link to `/artwork#<id>`. The cleanest way is an `id`/`data-art-id` on each `<img>` that matches the JSON `id`.
+**Later / open**
+- Footer text for the artwork page (`<!-- Footer goes here later -->`).
+- The starry sky's real title (author is asking his mom).
+- Maybe an "Artwork" link in the navbar of index.html and reader.html (with 4 links the navbar wraps on phones).
+- Should the 7 banner images that sit just before a heading (e.g. `next-steps` before "Your Next Steps") be listed under the section they open instead of the section above?
+- Unverified: whether the Abraham class really ends at Genesis 25:19 (the Jacob class starts there; it may be 25:18). bibleproject.com and open.bibleproject.com refuse scripted fetches, so check links like this in a browser.
 
 ## Repo size caution
 

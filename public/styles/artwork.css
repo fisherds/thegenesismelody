@@ -25,6 +25,23 @@
   font-size: 20pt;
 }
 
+/* Intro paragraphs above the first section */
+.gm-art-intro {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+.gm-art-intro p {
+  margin: 0 0 14px;
+}
+.gm-art-intro ul {
+  margin: -4px 0 14px;
+  padding-left: 22px;
+}
+.gm-art-intro li {
+  margin-bottom: 6px;
+}
+
 /* One artwork item: title / subtitle / (image | description) */
 .gm-art-item {
   background: #fff9ef;
@@ -69,10 +86,6 @@
 .gm-art-text p {
   margin: 0 0 12px;
 }
-.gm-art-media {
-  border-left: 3px solid #657A55;
-  padding-left: 12px;
-}
 .gm-art-link {
   display: inline-block;
   background: #7a8c6e;
@@ -86,10 +99,161 @@
 .gm-art-link:hover {
   background: #657A55;
 }
+
+/* Footer of each item: credit on the left, Open in New Tab on the right */
+.gm-art-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed #e6dfd2;
+}
 .gm-art-credit {
   font-size: 0.8rem;
   color: #888;
-  margin-top: 12px !important;
+}
+
+/* "Using BibleProject Image URLs" how-to at the bottom of the page */
+.gm-ik {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+.gm-ik p {
+  margin: 0 0 14px;
+}
+.gm-ik code,
+.gm-ik-code {
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85em;
+}
+.gm-ik code {
+  background: #f3efe6;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #3d4a33;
+  white-space: nowrap;
+}
+.gm-ik-h {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 28px 0 10px;
+}
+/* Example rows: live thumbnail | URL + note | Open in New Tab */
+.gm-ik-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.gm-ik-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #e6dfd2;
+}
+.gm-ik-list li:last-child {
+  border-bottom: none;
+}
+.gm-ik-thumb {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3efe6;
+  border-radius: 4px;
+}
+.gm-ik-thumb img {
+  max-width: 72px;
+  max-height: 72px;
+  display: block;
+  border-radius: 2px;
+}
+.gm-art-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.gm-art-tag {
+  font-size: 0.75rem;
+  color: #999 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+a.gm-art-tag:hover {
+  color: #657A55 !important;
+  text-decoration: underline !important;
+}
+.gm-ik-open {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #657A55 !important;
+  background: #fff;
+  border: 1px solid #b9c4ad;
+  border-radius: 14px;
+  padding: 3px 12px;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.gm-ik-open:hover {
+  background: #eef1ea;
+  border-color: #657A55;
+}
+.gm-ik-body {
+  flex: 1;
+  min-width: 0;
+}
+.gm-ik-code {
+  display: block;
+  overflow-wrap: anywhere;
+  color: #888 !important;
+}
+.gm-ik-code b {
+  color: #3d4a33;
+}
+.gm-ik-note {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+/* Quality comparison: the same 400px image at three settings */
+.gm-ik-quality {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 0 0 8px;
+}
+.gm-ik-quality figure {
+  flex: 1 1 140px;
+  max-width: 200px;
+  margin: 0;
+}
+.gm-ik-quality a {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+/* Zoomed in on the tree so the difference is easy to see */
+.gm-ik-quality img {
+  width: 100%;
+  display: block;
+  transform: scale(2.5);
+  transform-origin: 50% 45%;
+}
+.gm-ik-quality figcaption {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: center;
+  margin-top: 4px;
 }
 
 /* Placeholder text for things still to write (anything starting with "TODO") */
@@ -110,7 +274,16 @@
   100% { box-shadow: 0 0 0 3px transparent; }
 }
 
-/* Sidebar: sections with no artwork are dimmed; thumbnails sit under their section */
+/* Sidebar: only the major sections are shown. The subsection entries stay in the
+   HTML (artwork.js reads their names for the page headings) but are hidden here. */
+#gm-toc li:not(.major) {
+  display: none;
+}
+.gm-toc li.major {
+  margin-bottom: 6px;
+}
+
+/* Sections with no artwork are dimmed; thumbnails sit under their section */
 .gm-toc li.gm-no-art > a {
   color: #aaa;
 }
@@ -143,7 +316,61 @@
   display: block;
 }
 
+/* A group (the five Classroom courses) is one link: its tiles fan out like a hand of cards */
+.gm-toc-thumbs a.gm-toc-stack {
+  display: flex;
+  width: auto;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+}
+.gm-toc-stack img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 4px;
+  border: 2px solid #f5f0e8;
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.25);
+}
+.gm-toc-stack img + img {
+  margin-left: -32px;
+}
+.gm-toc-thumbs a.gm-toc-stack:hover img,
+.gm-toc-thumbs a.gm-toc-stack.active img {
+  border-color: #657A55;
+}
+
 /* Phones: stack the image above the description */
+/* The one-off last piece (template in artwork.html): images full width, text below */
+.gm-art-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+.gm-art-wide img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Screenshot in the intro (BibleProject Open Access downloads) */
+.gm-art-intro .gm-art-shot {
+  display: block;
+  max-width: 480px;
+  margin: 4px auto 22px;
+}
+.gm-art-intro .gm-art-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
 @media (max-width: 600px) {
   .gm-art-row {
     flex-direction: column;
@@ -152,5 +379,8 @@
     flex-basis: auto;
     width: 100%;
     max-width: 360px;
+  }
+  .gm-ik-list li {
+    flex-wrap: wrap;
   }
 }
